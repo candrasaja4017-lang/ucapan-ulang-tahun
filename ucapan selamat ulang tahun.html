@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun!</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #17123b, #592b76, #d65b92);
+            overflow-x: hidden;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 500px;
+            padding: 35px 25px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .cake {
+            font-size: 80px;
+            animation: bounce 2s infinite;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #ffe08a;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 30px;
+            background: #ffe08a;
+            color: #42204f;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        #pesan {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .heart {
+            position: fixed;
+            top: -30px;
+            font-size: 25px;
+            animation: fall 4s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="cake">🎂</div>
+
+        <h1>Happy Birthday!</h1>
+
+        <p>
+            Selamat ulang tahun,
+            <strong id="nama">Temanku</strong>! 🎉
+        </p>
+
+        <p>
+            Semoga panjang umur, sehat selalu,
+            dimudahkan segala urusannya,
+            dan semua cita-citamu tercapai.
+        </p>
+
+        <button onclick="bukaPesan()">
+            Buka Ucapan Spesial 💌
+        </button>
+
+        <div id="pesan">
+            <h2>Untukmu yang istimewa! ✨</h2>
+            <p>
+                Semoga hari ini penuh kebahagiaan.
+                Teruslah menjadi orang yang baik
+                dan jangan pernah menyerah mengejar mimpi.
+                Selamat ulang tahun! 🎁
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Ganti nama teman di sini
+        document.getElementById("nama").textContent = "FACHRIE ZHAFRAN KAMIL";
+
+        function bukaPesan() {
+            document.getElementById("pesan").style.display = "block";
+
+            for (let i = 0; i < 30; i++) {
+                const hati = document.createElement("div");
+
+                hati.className = "heart";
+                hati.textContent = ["💖", "💗", "✨", "🎉"][
+                    Math.floor(Math.random() * 4)
+                ];
+
+                hati.style.left = Math.random() * 100 + "vw";
+                hati.style.animationDuration =
+                    (2 + Math.random() * 3) + "s";
+
+                document.body.appendChild(hati);
+
+                setTimeout(() => hati.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>
